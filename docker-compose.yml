@@ -4,7 +4,7 @@ x-edge-ai: &edge-ai
   env_file: .env
   restart: unless-stopped
   volumes:
-    - edge-data:/data
+    - edge-data:/app/data
   networks:
     - internal
 
