@@ -2,7 +2,7 @@ x-edge-ai: &edge-ai
   image: edge-ai:latest
   build: ./edge-ai
   env_file: .env
-  restart: unless-stopped
+  restart: always
   volumes:
     - edge-data:/app/data
   networks:
@@ -22,22 +22,22 @@ services:
       WORKER_ID: edge-ai-2
 
   nginx-lb:
-    image: nginx:1.27-alpine
+    image: nginxinc/nginx-unprivileged:1.27-alpine
     container_name: nginx-lb
-    restart: unless-stopped
+    restart: always
     depends_on:
       edge-ai-1:
         condition: service_healthy
       edge-ai-2:
         condition: service_healthy
     ports:
-      - "${BIND_IP:-0.0.0.0}:80:80"
+      - "${BIND_IP:-0.0.0.0}:80:8080"
     volumes:
       - ./nginx-lb.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - internal
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/nginx-health"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/nginx-health"]
       interval: 15s
       timeout: 5s
       retries: 3
