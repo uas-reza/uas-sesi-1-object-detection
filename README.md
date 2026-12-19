@@ -2,7 +2,8 @@
 
 **Waktu Pengerjaan:** 1 Hari (Kelompok 2–3 Orang)  
 **Target Pengumpulan:** Link Repository GitHub Organization Kelompok + Laporan Teknis Kelompok (PDF)
-
+**Nama:** Reza Ahmad Fauzi
+**NIM:** 2505110030
 ---
 
 ## 1. Latar Belakang & Tugas
